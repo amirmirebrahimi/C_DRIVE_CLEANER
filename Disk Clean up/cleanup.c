@@ -1,3 +1,5 @@
+#define __USE_MINGW_ANSI_STDIO 1
+
 #include <stdlib.h>
 #include <windows.h>
 #include <stdio.h>
@@ -14,7 +16,6 @@ void close_page(PROCESS_INFORMATION *pi){
          
     }    
 }
-
 
 int operation(void){
     //doing the hole operation here 
