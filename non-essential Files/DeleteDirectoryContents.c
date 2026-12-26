@@ -1,9 +1,8 @@
 #define __USE_MINGW_ANSI_STDIO 1
 
 #include <windows.h>
-#include <shellapi.h>
 #include <stdio.h>
-
+#include "cleaner.h"
 
 
 BOOL DeleteDirectoryContents(const wchar_t* dirPath) {

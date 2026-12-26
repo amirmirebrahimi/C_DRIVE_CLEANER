@@ -3,14 +3,18 @@
 #include <stdio.h>
 int main(void){
 
-    //int r = operation(); //DISC CLEAN UP SYSTEM FILES
+    ULARGE_INTEGER freeBefore, freeAfter;
+    GetDiskFreeSpaceExW(L"C:\\", NULL, NULL, &freeBefore);
 
-    //wprintf(L"[*] operation() returend %d\n", r);
+
+    int r = operation(); //DISC CLEAN UP SYSTEM FILES
 
 
     CleanAll();
 
-    wprintf(L"Deleted the TEMP files");
+
+    GetDiskFreeSpaceExW(L"C:\\", NULL, NULL, &freeAfter);
+    wprintf(L"Freed: %llu MB\n", (freeAfter.QuadPart - freeBefore.QuadPart) / (1024*1024));
 
     return 0;    
 }
