@@ -1,3 +1,5 @@
+//BTW broski im addin one IsProtectedPath for this but dont use this function randomly please
+
 #define __USE_MINGW_ANSI_STDIO 1
 
 #include <windows.h>
