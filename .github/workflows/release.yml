@@ -27,6 +27,7 @@ jobs:
         shell: msys2 {0}
         run: |
           gcc main.c \
+            "Disk Clean up/cleanup.c" \
             "non-essential Files/nonessential.c" \
             "non-essential Files/CleanBrowserCache.c" \
             "non-essential Files/EmptyRecycleBin.c" \
@@ -46,6 +47,15 @@ jobs:
             ## C Drive Cleaner ${{ github.ref_name }}
 
             Safe, automated disk cleanup for Windows.
+
+            ### What's included
+            - `C-Drive-Cleaner.exe` — ready to run, no compiler needed
+            - Requires Administrator privileges for full cleanup
+
+            ### Usage
+            1. Download `C-Drive-Cleaner.exe`
+            2. Right-click → **Run as administrator**
+            3. Done — check the "Freed: X MB" line at the end
           draft: false
           prerelease: false
         env:
