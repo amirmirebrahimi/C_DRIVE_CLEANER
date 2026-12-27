@@ -1,0 +1,52 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*' # با push کردن تگ‌هایی مثل v1.0.0 اجرا می‌شود
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    permissions:
+      contents: write # اجازه برای ایجاد Release و آپلود فایل
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up MinGW-w64
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            mingw-w64-x86_64-gcc
+
+      - name: Build C Drive Cleaner
+        shell: msys2 {0}
+        run: |
+          gcc main.c `
+            "non-essential Files/nonessential.c" `
+            "non-essential Files/CleanBrowserCache.c" `
+            "non-essential Files/EmptyRecycleBin.c" `
+            "non-essential Files/DeleteDirectoryContents.c" `
+            "non-essential Files/IsProtectedPath.c" `
+            "Delete Path files/cleanpath.c" `
+            "Delete Path files/deletewildcardpath.c" `
+            "Delete Path files/cleanwildcarfiles.c" `
+            -o C-Drive-Cleaner.exe -lshell32
+
+      - name: Create Release and Upload Asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: C-Drive-Cleaner.exe
+          name: Release ${{ github.ref_name }}
+          body: |
+            ## C Drive Cleaner ${{ github.ref_name }}
+
+            Safe, automated disk cleanup for Windows.
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
