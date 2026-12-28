@@ -15,6 +15,10 @@ int main(void){
 
     GetDiskFreeSpaceExW(L"C:\\", NULL, NULL, &freeAfter);
     wprintf(L"Freed: %llu MB\n", (freeAfter.QuadPart - freeBefore.QuadPart) / (1024*1024));
+    
+    
+    system("pause");
+
 
     return 0;    
 }
